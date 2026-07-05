@@ -1,0 +1,87 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  display: flex;
+  pointer-events: none;
+  transition: color var(--transition);
+  z-index: 1;
+}
+
+.input-field {
+  width: 100%;
+  padding: 16px 14px 8px;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--transition);
+}
+
+.input-field--with-icon {
+  padding-left: 42px;
+}
+
+.input-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  transition: all var(--transition);
+  background: transparent;
+}
+
+.input-field--with-icon + .input-label {
+  left: 42px;
+}
+
+.input-field:focus,
+.input-field:not(:placeholder-shown) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--color-primary);
+}
+
+.input-group--error .input-field {
+  border-color: var(--color-danger);
+}
+
+.input-group--error .input-field:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.input-error {
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  padding-left: 4px;
+}

@@ -1,0 +1,68 @@
+.footer {
+  height: var(--footer-height);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  gap: 16px;
+}
+
+.footer__copyright {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.footer__badges {
+  display: flex;
+  gap: 8px;
+}
+
+.footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+}
+
+.footer__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  transition: color var(--transition);
+}
+
+.footer__github:hover {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer__copyright {
+    order: 3;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__badges {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
